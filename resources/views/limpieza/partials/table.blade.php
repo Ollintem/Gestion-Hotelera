@@ -5,17 +5,17 @@
 <flux:card>
     <flux:table>
         <flux:table.columns>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Habitación</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Responsable</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Estado</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Notas</flux:table.column>
-            <flux:table.column align="end" class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Acciones</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Habitación</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Responsable</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Estado</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Notas</flux:table.column>
+            <flux:table.column align="end" class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Acciones</flux:table.column>
         </flux:table.columns>
 
         <flux:table.rows>
             @forelse ($tareas as $tarea)
                 <flux:table.row :key="$tarea->id">
-                    <flux:table.cell variant="strong" class="!text-slate-900 !font-medium">Hab. {{ $tarea->habitacion?->numero_habitacion ?? '—' }}</flux:table.cell>
+                    <flux:table.cell variant="strong" class="!text-slate-900 dark:!text-white !font-medium">Hab. {{ $tarea->habitacion?->numero_habitacion ?? '—' }}</flux:table.cell>
                     <flux:table.cell>{{ $tarea->usuario?->name ?? '—' }}</flux:table.cell>
                     <flux:table.cell>
                         <x-estado-badge :estado="$tarea->estado" />

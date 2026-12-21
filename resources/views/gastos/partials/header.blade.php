@@ -4,8 +4,8 @@
 
 <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
-        <flux:heading size="xl" class="!text-slate-900 !font-bold text-2xl">Gastos</flux:heading>
-        <flux:subheading class="!text-slate-600 !font-medium">
+        <flux:heading size="xl" class="!text-slate-900 dark:!text-white !font-bold text-2xl">Gastos</flux:heading>
+        <flux:subheading class="!text-slate-600 dark:!text-slate-300 !font-medium">
             Controla los gastos operativos del hotel.
         </flux:subheading>
     </div>

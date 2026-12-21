@@ -21,6 +21,18 @@ test('the seeder creates the system roles and their permissions', function () {
     }
 });
 
+test('recepción puede consultar habitaciones y registrar pagos sin borrar pagos ni consultar gastos', function () {
+    $this->seed(RolesAndPermissionsSeeder::class);
+    $recepcionista = User::factory()->create();
+    $recepcionista->assignRole('recepcionista');
+
+    expect($recepcionista->can('habitaciones.ver'))->toBeTrue()
+        ->and($recepcionista->can('pagos.ver'))->toBeTrue()
+        ->and($recepcionista->can('pagos.crear'))->toBeTrue()
+        ->and($recepcionista->can('pagos.eliminar'))->toBeFalse()
+        ->and($recepcionista->can('gastos.ver'))->toBeFalse();
+});
+
 test('the seeder creates the initial super admin user', function () {
     $this->seed(RolesAndPermissionsSeeder::class);
 

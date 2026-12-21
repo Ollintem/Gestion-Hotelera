@@ -7,7 +7,7 @@
         <flux:heading size="lg" class="!text-red-600 dark:!text-red-400">
             Eliminar rol
         </flux:heading>
-        <flux:subheading class="!text-slate-600 !font-medium">
+        <flux:subheading class="!text-slate-600 dark:!text-slate-300 !font-medium">
             Esta acción no se puede deshacer.
         </flux:subheading>
     </div>

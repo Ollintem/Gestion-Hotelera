@@ -10,6 +10,39 @@ test('login screen can be rendered', function () {
     $response->assertStatus(200);
 });
 
+test('la página de inicio presenta el acceso para clientes y trabajadores', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Tipo de cuenta')
+        ->assertSee('Cliente')
+        ->assertSee('Trabajador')
+        ->assertSee('Correo electrónico')
+        ->assertSee('Contraseña')
+        ->assertSee('Regístrate')
+        ->assertDontSee('Explorar habitaciones');
+});
+
+test('la página de inicio permite volver al panel con una sesión activa', function () {
+    $this->seed(RolesAndPermissionsSeeder::class);
+    $cliente = User::factory()->create();
+    $cliente->assignRole('cliente');
+
+    $this->actingAs($cliente)->get(route('home'))
+        ->assertOk()
+        ->assertSee('Ir a mi panel')
+        ->assertSee(route('mis-reservaciones'))
+        ->assertSee('Cerrar sesión');
+});
+
+test('el acceso conserva el tipo de cuenta cuando las credenciales fallan', function () {
+    $this->from(route('home'))->post(route('login'), [
+        'email' => 'cliente@example.com',
+        'password' => 'incorrecta',
+        'role' => 'clientes',
+    ])->assertRedirect(route('home'))->assertSessionHasErrors('email')
+        ->assertSessionHasInput('role', 'clientes');
+});
+
 test('users can authenticate using the login screen', function () {
     $user = User::factory()->create();
 

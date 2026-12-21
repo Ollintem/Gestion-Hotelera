@@ -97,6 +97,16 @@
                 </flux:field>
             </div>
 
+            <fieldset class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-zinc-700 dark:bg-zinc-800/50">
+                <legend class="px-2 text-sm font-semibold text-slate-700 dark:text-zinc-200">Datos fiscales opcionales</legend>
+                <p class="mb-4 text-sm text-slate-500 dark:text-zinc-400">Captura estos datos cuando el huésped solicite factura.</p>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <flux:field><flux:label>RFC</flux:label><flux:input wire:model="rfc" maxlength="13" class="uppercase" /><flux:error name="rfc" /></flux:field>
+                    <flux:field><flux:label>Régimen fiscal</flux:label><flux:input wire:model="regimen_fiscal" maxlength="100" /><flux:error name="regimen_fiscal" /></flux:field>
+                    <flux:field class="sm:col-span-2"><flux:label>Uso de CFDI</flux:label><flux:input wire:model="uso_cfdi" maxlength="100" /><flux:error name="uso_cfdi" /></flux:field>
+                </div>
+            </fieldset>
+
             <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5 dark:border-zinc-700">
                 <flux:button type="button" variant="ghost" wire:click="cerrarModal">
                     Cancelar

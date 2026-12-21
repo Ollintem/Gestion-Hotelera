@@ -21,6 +21,9 @@ class Cliente extends Model
         'telefono',
         'tipo_identificacion',
         'numero_identificacion',
+        'rfc',
+        'regimen_fiscal',
+        'uso_cfdi',
     ];
 
     /**

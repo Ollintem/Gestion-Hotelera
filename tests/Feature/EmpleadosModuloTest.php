@@ -13,6 +13,21 @@ beforeEach(function () {
     $this->admin->assignRole('super-admin');
 });
 
+test('los indicadores agrupan puestos con mayúsculas y espacios diferentes', function () {
+    foreach (['Recepción', 'recepción', ' Recepción '] as $indice => $puesto) {
+        Empleado::create([
+            'nombre' => 'Empleado '.$indice,
+            'apellidos' => 'Prueba',
+            'puesto' => $puesto,
+            'esta_activo' => true,
+        ]);
+    }
+
+    $kpis = Livewire::actingAs($this->admin)->test(Empleados::class)->get('kpisPuestos');
+
+    expect(collect($kpis)->firstWhere('etiqueta', 'Recepción')['conteo'])->toBe(3);
+});
+
 test('el puesto laboral y el rol de acceso se guardan correctamente al crear', function () {
     Livewire::actingAs($this->admin)
         ->test(Empleados::class)

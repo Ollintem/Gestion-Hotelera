@@ -7,7 +7,7 @@
 
 <div class="grid gap-4 lg:grid-cols-2">
     <flux:card>
-        <flux:heading size="lg" class="mb-4 !text-slate-800 !font-semibold">Sistema</flux:heading>
+        <flux:heading size="lg" class="mb-4 !text-slate-800 dark:!text-slate-100 !font-semibold">Sistema</flux:heading>
 
         <dl class="space-y-3 text-sm">
             <div class="flex items-center justify-between gap-4">
@@ -54,7 +54,7 @@
     </flux:card>
 
     <flux:card>
-        <flux:heading size="lg" class="mb-4 !text-slate-800 !font-semibold">Registros del sistema</flux:heading>
+        <flux:heading size="lg" class="mb-4 !text-slate-800 dark:!text-slate-100 !font-semibold">Registros del sistema</flux:heading>
 
         <dl class="space-y-3 text-sm">
             <div class="flex items-center justify-between gap-4">

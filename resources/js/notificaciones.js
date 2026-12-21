@@ -204,6 +204,14 @@ function elementosAfectados(mutaciones) {
 
             nodo.querySelectorAll?.('[data-notificacion]').forEach((elemento) => pendientes.add(elemento));
         });
+
+        if (mutacion.addedNodes.length > 0 && mutacion.target.nodeType === Node.ELEMENT_NODE) {
+            const elemento = mutacion.target.closest('[data-notificacion]');
+
+            if (elemento) {
+                pendientes.add(elemento);
+            }
+        }
     });
 
     return pendientes;
@@ -219,7 +227,8 @@ function iniciar() {
         });
     });
 
-    observador.observe(document.body, {
+    // Livewire puede reemplazar el body al navegar; el documento permanece.
+    observador.observe(document, {
         childList: true,
         subtree: true,
         characterData: true,

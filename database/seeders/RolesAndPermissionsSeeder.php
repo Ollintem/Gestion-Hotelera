@@ -193,6 +193,9 @@ class RolesAndPermissionsSeeder extends Seeder
         */
 
         $recepcionista->syncPermissions([
+            'habitaciones.ver',
+            'pagos.ver',
+            'pagos.crear',
             // Reservaciones
             'reservaciones.ver',
             'reservaciones.crear',

@@ -7,13 +7,13 @@
      ====================================================== --}}
 
 @php
-    $cabecera = '!text-slate-700 !font-semibold uppercase !text-xs tracking-wider';
+    $cabecera = '!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider';
 @endphp
 
 @if ($pestana === 'historial')
     <flux:card>
         <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <flux:heading size="lg" class="!text-slate-800 !font-semibold">Historial de movimientos</flux:heading>
+            <flux:heading size="lg" class="!text-slate-800 dark:!text-slate-100 !font-semibold">Historial de movimientos</flux:heading>
 
             {{-- Selector del tipo de movimiento --}}
             <div class="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
@@ -57,17 +57,17 @@
             <flux:table.rows>
                 @forelse ($historial as $reserva)
                     <flux:table.row :key="$reserva->id">
-                        <flux:table.cell variant="strong" class="!text-slate-900 !font-medium">#{{ $reserva->id }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">{{ $reserva->cliente?->nombreCompleto() ?? '—' }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">{{ $reserva->habitaciones->pluck('numero_habitacion')->join(', ') ?: '—' }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">
+                        <flux:table.cell variant="strong" class="!text-slate-900 dark:!text-white !font-medium">#{{ $reserva->id }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">{{ $reserva->cliente?->nombreCompleto() ?? '—' }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">{{ $reserva->habitaciones->pluck('numero_habitacion')->join(', ') ?: '—' }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">
                             @if ($paginaHistorial === 'salidas')
                                 {{ $reserva->fecha_hora_checkout?->format('d/m/Y H:i') ?? '—' }}
                             @else
                                 {{ $reserva->fecha_hora_checkin?->format('d/m/Y H:i') ?? '—' }}
                             @endif
                         </flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">
                             {{ ($paginaHistorial === 'salidas' ? $reserva->usuarioCheckOut?->name : $reserva->usuarioCheckIn?->name) ?? '—' }}
                         </flux:table.cell>
                         <flux:table.cell>

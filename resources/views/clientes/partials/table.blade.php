@@ -6,18 +6,18 @@
     <div class="overflow-x-auto">
     <flux:table>
         <flux:table.columns>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Nombre</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Email</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Teléfono</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Identificación</flux:table.column>
-            <flux:table.column align="center" class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Reservas</flux:table.column>
-            <flux:table.column align="end" class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Acciones</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Nombre</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Email</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Teléfono</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Identificación</flux:table.column>
+            <flux:table.column align="center" class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Reservas</flux:table.column>
+            <flux:table.column align="end" class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Acciones</flux:table.column>
         </flux:table.columns>
 
         <flux:table.rows>
             @forelse ($clientes as $cliente)
                 <flux:table.row :key="$cliente->id">
-                    <flux:table.cell variant="strong" class="!text-slate-900 !font-medium">{{ $cliente->nombreCompleto() }}</flux:table.cell>
+                    <flux:table.cell variant="strong" class="!text-slate-900 dark:!text-white !font-medium">{{ $cliente->nombreCompleto() }}</flux:table.cell>
                     <flux:table.cell>{{ $cliente->email ?? '—' }}</flux:table.cell>
                     <flux:table.cell>{{ $cliente->telefono ?? '—' }}</flux:table.cell>
                     <flux:table.cell>{{ $cliente->tipo_identificacion ? $cliente->tipo_identificacion.' · '.$cliente->numero_identificacion : '—' }}</flux:table.cell>

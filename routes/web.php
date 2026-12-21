@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth.login');
 })->name('home');
 
 Route::get('/buscar-habitaciones', [RoomSearchController::class, 'index'])->name('rooms.search');

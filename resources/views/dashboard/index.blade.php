@@ -1,8 +1,8 @@
 <div class="pb-10">
     <!-- Título de la página con acento sutil -->
-    <div class="mb-8 border-b border-slate-200/60 pb-5">
-        <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Dashboard General</h2>
-        <p class="text-sm text-slate-500 mt-1.5 flex items-center gap-2">
+    <div class="mb-8 border-b border-slate-200/60 pb-5 dark:border-slate-700">
+        <h2 class="text-2xl font-bold text-slate-900 tracking-tight dark:text-white">Dashboard General</h2>
+        <p class="text-sm text-slate-500 mt-1.5 flex items-center gap-2 dark:text-slate-300">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             Operación del hotel en tiempo real
         </p>

@@ -11,8 +11,8 @@
     <x-aviso-temporal :mensaje="$mensajeError" tipo="error" clave="configuracion-error" />
 
     <div class="mb-6">
-        <flux:heading size="xl" class="!text-slate-900 !font-bold text-2xl">Configuración</flux:heading>
-        <flux:subheading class="!text-slate-600 !font-medium">
+        <flux:heading size="xl" class="!text-slate-900 dark:!text-white !font-bold text-2xl">Configuración</flux:heading>
+        <flux:subheading class="!text-slate-600 dark:!text-slate-300 !font-medium">
             Preferencias generales del sistema y datos del establecimiento.
         </flux:subheading>
     </div>

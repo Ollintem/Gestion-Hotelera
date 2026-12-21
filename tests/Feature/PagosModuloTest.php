@@ -9,6 +9,7 @@ use App\Models\Reserva;
 use App\Models\TipoHabitacion;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -269,4 +270,19 @@ test('recepción descarga en PDF el estado de cuenta desde el módulo de pagos',
         ->get(route('pagos.estado-cuenta', $reserva->id))
         ->assertOk()
         ->assertHeader('content-type', 'application/pdf');
+});
+
+test('el estado de cuenta consulta los pagos una sola vez', function () {
+    $reserva = call_user_func($this->crearFolio);
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+
+    $this->actingAs($this->admin)->get(route('pagos.estado-cuenta', $reserva->id))->assertOk();
+
+    $consultas = collect(DB::getQueryLog())->filter(
+        fn (array $consulta): bool => str_contains(strtolower($consulta['query']), 'from "pagos"'),
+    );
+    DB::disableQueryLog();
+
+    expect($consultas)->toHaveCount(1);
 });

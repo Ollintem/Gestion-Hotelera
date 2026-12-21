@@ -1,7 +1,7 @@
 <div>
     <div class="mb-4">
-        <flux:heading size="xl" class="!text-slate-900 !font-bold text-2xl">Matriz de Permisos</flux:heading>
-        <flux:subheading class="!text-slate-600 !font-medium">
+        <flux:heading size="xl" class="!text-slate-900 dark:!text-white !font-bold text-2xl">Matriz de Permisos</flux:heading>
+        <flux:subheading class="!text-slate-600 dark:!text-slate-300 !font-medium">
             Vista granular de permisos: cada fila es un permiso y cada columna un rol.
         </flux:subheading>
     </div>

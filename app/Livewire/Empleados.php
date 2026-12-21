@@ -163,9 +163,9 @@ class Empleados extends Component
         ];
 
         $conteos = Empleado::query()
-            ->select('puesto')
-            ->get()
-            ->groupBy(fn (Empleado $empleado) => Str::lower(trim((string) $empleado->puesto)));
+            ->toBase()
+            ->pluck('puesto')
+            ->countBy(fn ($puesto): string => Str::lower(trim((string) $puesto)));
 
         $kpis = collect(self::PUESTOS)
             ->values()
@@ -175,13 +175,13 @@ class Empleados extends Component
                 return [
                     'etiqueta' => $puesto,
                     'icono' => $estilo['icono'],
-                    'conteo' => $conteos->get(Str::lower($puesto))?->count() ?? 0,
+                    'conteo' => $conteos->get(Str::lower($puesto), 0),
                     'color_fondo' => $estilo['color_fondo'],
                     'color_texto' => $estilo['color_texto'],
                 ];
             });
 
-        $sinAsignar = $conteos->get('')?->count() ?? 0;
+        $sinAsignar = $conteos->get('', 0);
 
         if ($sinAsignar > 0) {
             $kpis->push([

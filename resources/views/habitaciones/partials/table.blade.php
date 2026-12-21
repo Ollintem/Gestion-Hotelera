@@ -5,18 +5,18 @@
 <flux:card>
     <flux:table>
         <flux:table.columns>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Número</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Tipo</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Precio base</flux:table.column>
-            <flux:table.column align="center" class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Piso</flux:table.column>
-            <flux:table.column class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Estado</flux:table.column>
-            <flux:table.column align="end" class="!text-slate-700 !font-semibold uppercase !text-xs tracking-wider">Acciones</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Número</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Tipo</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Precio base</flux:table.column>
+            <flux:table.column align="center" class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Piso</flux:table.column>
+            <flux:table.column class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Estado</flux:table.column>
+            <flux:table.column align="end" class="!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">Acciones</flux:table.column>
         </flux:table.columns>
 
         <flux:table.rows>
             @forelse ($habitaciones as $habitacion)
                 <flux:table.row :key="$habitacion->id">
-                    <flux:table.cell variant="strong" class="!text-slate-900 !font-medium">Hab. {{ $habitacion->numero_habitacion }}</flux:table.cell>
+                    <flux:table.cell variant="strong" class="!text-slate-900 dark:!text-white !font-medium">Hab. {{ $habitacion->numero_habitacion }}</flux:table.cell>
                     <flux:table.cell>{{ $habitacion->tipoHabitacion?->nombre ?? '—' }}</flux:table.cell>
                     <flux:table.cell>${{ number_format($habitacion->tipoHabitacion?->precio_base ?? 0, 2) }}</flux:table.cell>
                     <flux:table.cell align="center">{{ $habitacion->piso }}</flux:table.cell>

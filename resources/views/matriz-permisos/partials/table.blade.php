@@ -10,7 +10,7 @@
             </flux:table.column>
 
             @foreach ($roles as $rol)
-                <flux:table.column align="center" class="px-3 !text-slate-700 !font-semibold uppercase !text-xs tracking-wider">
+                <flux:table.column align="center" class="px-3 !text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider">
                     <span class="inline-flex items-center gap-1.5">
                         {{ Str::headline($rol->name) }}
                         @if ($this->esRolInmutable($rol->name))
@@ -33,7 +33,7 @@
 
                 @foreach ($permisosDelModulo as $permiso)
                     <flux:table.row :key="$permiso->id">
-                        <flux:table.cell variant="strong" class="sticky left-0 z-10 bg-white dark:bg-zinc-900 !text-slate-900 !font-medium">
+                        <flux:table.cell variant="strong" class="sticky left-0 z-10 bg-white dark:bg-zinc-900 !text-slate-900 dark:!text-white !font-medium">
                             {{ $this->etiquetaAccion(Str::after($permiso->name, '.')) }}
                         </flux:table.cell>
 

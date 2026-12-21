@@ -15,6 +15,29 @@ beforeEach(function () {
     $this->admin->assignRole('super-admin');
 });
 
+test('los datos fiscales se guardan y se recuperan al editar un cliente', function () {
+    $cliente = Cliente::factory()->create();
+
+    Livewire::actingAs($this->admin)->test(Clientes::class)
+        ->call('editar', $cliente->id)
+        ->set('rfc', 'xax010101000')
+        ->set('regimen_fiscal', '616')
+        ->set('uso_cfdi', 'G03')
+        ->call('guardar')
+        ->assertHasNoErrors();
+
+    expect($cliente->fresh()->rfc)->toBe('XAX010101000')
+        ->and($cliente->fresh()->regimen_fiscal)->toBe('616')
+        ->and($cliente->fresh()->uso_cfdi)->toBe('G03');
+
+    Livewire::actingAs($this->admin)->test(Clientes::class)
+        ->call('editar', $cliente->id)
+        ->assertSet('rfc', 'XAX010101000')
+        ->set('rfc', 'invalido')
+        ->call('guardar')
+        ->assertHasErrors(['rfc']);
+});
+
 test('the clientes module renders a grid with reservation counters and status', function () {
     $cliente = Cliente::factory()->create([
         'nombre' => 'Ana',

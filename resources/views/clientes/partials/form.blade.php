@@ -5,8 +5,8 @@
 <flux:card class="w-full max-w-2xl">
     <form wire:submit="guardar">
         <div class="mb-6">
-            <flux:heading size="lg" class="!text-slate-800 !font-semibold">{{ $clienteId ? 'Editar cliente' : 'Nuevo cliente' }}</flux:heading>
-            <flux:subheading class="!text-slate-600 !font-medium">Completa los datos del cliente.</flux:subheading>
+            <flux:heading size="lg" class="!text-slate-800 dark:!text-slate-100 !font-semibold">{{ $clienteId ? 'Editar cliente' : 'Nuevo cliente' }}</flux:heading>
+            <flux:subheading class="!text-slate-600 dark:!text-slate-300 !font-medium">Completa los datos del cliente.</flux:subheading>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">

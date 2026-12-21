@@ -8,8 +8,8 @@
 @endphp
 
 <div class="mb-6">
-    <flux:heading size="xl" class="!text-slate-900 !font-bold text-2xl">Check-in / Check-out</flux:heading>
-    <flux:subheading class="!text-slate-600 !font-medium">
+    <flux:heading size="xl" class="!text-slate-900 dark:!text-white !font-bold text-2xl">Check-in / Check-out</flux:heading>
+    <flux:subheading class="!text-slate-600 dark:!text-slate-300 !font-medium">
         Registra las llegadas y salidas de los huéspedes, y consulta los movimientos ya realizados.
     </flux:subheading>
 

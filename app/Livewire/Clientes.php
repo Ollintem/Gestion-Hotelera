@@ -60,6 +60,12 @@ class Clientes extends Component
 
     public string $numero_identificacion = '';
 
+    public string $rfc = '';
+
+    public string $regimen_fiscal = '';
+
+    public string $uso_cfdi = '';
+
     public ?string $mensajeExito = null;
 
     public ?string $mensajeError = null;
@@ -118,6 +124,9 @@ class Clientes extends Component
         $this->telefono = $cliente->telefono ?? '';
         $this->tipo_identificacion = $cliente->tipo_identificacion ?? '';
         $this->numero_identificacion = $cliente->numero_identificacion ?? '';
+        $this->rfc = $cliente->rfc ?? '';
+        $this->regimen_fiscal = $cliente->regimen_fiscal ?? '';
+        $this->uso_cfdi = $cliente->uso_cfdi ?? '';
 
         $this->resetValidation();
         $this->reset('mensajeExito', 'mensajeError');
@@ -151,6 +160,9 @@ class Clientes extends Component
             'telefono' => ['nullable', 'string', 'max:20'],
             'tipo_identificacion' => ['nullable', 'in:INE,Pasaporte'],
             'numero_identificacion' => ['nullable', 'string', 'max:50'],
+            'rfc' => ['nullable', 'string', 'max:13', 'regex:/^[A-Za-zÑñ&]{3,4}[0-9]{6}[A-Za-z0-9]{3}$/u'],
+            'regimen_fiscal' => ['nullable', 'string', 'max:100'],
+            'uso_cfdi' => ['nullable', 'string', 'max:100'],
         ]);
 
         $datos = [
@@ -160,6 +172,9 @@ class Clientes extends Component
             'telefono' => $this->telefono !== '' ? trim($this->telefono) : null,
             'tipo_identificacion' => $this->tipo_identificacion !== '' ? $this->tipo_identificacion : null,
             'numero_identificacion' => $this->numero_identificacion !== '' ? trim($this->numero_identificacion) : null,
+            'rfc' => $this->rfc !== '' ? mb_strtoupper(trim($this->rfc)) : null,
+            'regimen_fiscal' => $this->regimen_fiscal !== '' ? trim($this->regimen_fiscal) : null,
+            'uso_cfdi' => $this->uso_cfdi !== '' ? trim($this->uso_cfdi) : null,
         ];
 
         if ($this->clienteId !== null) {
@@ -352,6 +367,9 @@ class Clientes extends Component
             'telefono',
             'tipo_identificacion',
             'numero_identificacion',
+            'rfc',
+            'regimen_fiscal',
+            'uso_cfdi',
         ]);
 
         $this->resetValidation();

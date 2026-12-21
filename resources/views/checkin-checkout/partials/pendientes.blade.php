@@ -3,7 +3,7 @@
      ====================================================== --}}
 
 @php
-    $cabecera = '!text-slate-700 !font-semibold uppercase !text-xs tracking-wider';
+    $cabecera = '!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider';
 @endphp
 
 <div class="mb-6">
@@ -43,7 +43,7 @@
              ================================================== --}}
     <flux:card class="mb-6">
         <div class="mb-4 flex items-center justify-between">
-            <flux:heading size="lg" class="!text-slate-800 !font-semibold">Llegadas pendientes</flux:heading>
+            <flux:heading size="lg" class="!text-slate-800 dark:!text-slate-100 !font-semibold">Llegadas pendientes</flux:heading>
             <flux:badge color="amber" size="sm">{{ $llegadas->total() }}</flux:badge>
         </div>
 
@@ -60,10 +60,10 @@
             <flux:table.rows>
                 @forelse ($llegadas as $reserva)
                     <flux:table.row :key="$reserva->id">
-                        <flux:table.cell variant="strong" class="!text-slate-900 !font-medium">#{{ $reserva->id }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">{{ $reserva->cliente?->nombreCompleto() ?? '—' }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">{{ $reserva->habitaciones->pluck('numero_habitacion')->join(', ') ?: '—' }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">
+                        <flux:table.cell variant="strong" class="!text-slate-900 dark:!text-white !font-medium">#{{ $reserva->id }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">{{ $reserva->cliente?->nombreCompleto() ?? '—' }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">{{ $reserva->habitaciones->pluck('numero_habitacion')->join(', ') ?: '—' }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">
                             <span @class([
                                 'inline-flex items-center gap-1',
                                 'font-semibold text-rose-600 dark:text-rose-400' => $reserva->check_in->lte(now()->startOfDay()),
@@ -116,7 +116,7 @@
          ================================================== --}}
     <flux:card>
         <div class="mb-4 flex items-center justify-between">
-            <flux:heading size="lg" class="!text-slate-800 !font-semibold">Salidas pendientes</flux:heading>
+            <flux:heading size="lg" class="!text-slate-800 dark:!text-slate-100 !font-semibold">Salidas pendientes</flux:heading>
             <flux:badge color="blue" size="sm">{{ $salidas->total() }}</flux:badge>
         </div>
 
@@ -133,10 +133,10 @@
             <flux:table.rows>
                 @forelse ($salidas as $reserva)
                     <flux:table.row :key="$reserva->id">
-                        <flux:table.cell variant="strong" class="!text-slate-900 !font-medium">#{{ $reserva->id }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">{{ $reserva->cliente?->nombreCompleto() ?? '—' }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">{{ $reserva->habitaciones->pluck('numero_habitacion')->join(', ') ?: '—' }}</flux:table.cell>
-                        <flux:table.cell class="!text-slate-700">
+                        <flux:table.cell variant="strong" class="!text-slate-900 dark:!text-white !font-medium">#{{ $reserva->id }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">{{ $reserva->cliente?->nombreCompleto() ?? '—' }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">{{ $reserva->habitaciones->pluck('numero_habitacion')->join(', ') ?: '—' }}</flux:table.cell>
+                        <flux:table.cell class="!text-slate-700 dark:!text-slate-300">
                             <span @class([
                                 'inline-flex items-center gap-1',
                                 'font-semibold text-rose-600 dark:text-rose-400' => $reserva->check_out->lte(now()->startOfDay()),

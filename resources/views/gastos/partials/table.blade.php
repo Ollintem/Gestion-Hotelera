@@ -8,7 +8,7 @@
      ====================================================== --}}
 
 @php
-    $cabecera = '!text-slate-700 !font-semibold uppercase !text-xs tracking-wider';
+    $cabecera = '!text-slate-700 dark:!text-slate-300 !font-semibold uppercase !text-xs tracking-wider';
 @endphp
 
 <flux:card>
@@ -28,7 +28,7 @@
                     <flux:table.cell>
                         <flux:badge color="amber" size="sm" class="!bg-amber-100 !text-amber-800 !font-semibold">{{ $gasto->categoria }}</flux:badge>
                     </flux:table.cell>
-                    <flux:table.cell variant="strong" class="!text-slate-900 !font-medium">{{ $gasto->concepto }}</flux:table.cell>
+                    <flux:table.cell variant="strong" class="!text-slate-900 dark:!text-white !font-medium">{{ $gasto->concepto }}</flux:table.cell>
                     <flux:table.cell class="whitespace-nowrap">{{ $gasto->fecha_gasto->format('d/m/Y') }}</flux:table.cell>
                     <flux:table.cell class="whitespace-nowrap font-medium tabular-nums">${{ number_format($gasto->monto, 2) }}</flux:table.cell>
                     <flux:table.cell class="max-w-xs">

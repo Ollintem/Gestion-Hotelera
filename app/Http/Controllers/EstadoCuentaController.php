@@ -176,20 +176,22 @@ class EstadoCuentaController extends Controller
      */
     private function datosEstadoCuenta(Reserva $reserva): array
     {
+        $reserva->load([
+            'habitacionesAsignadas.habitacion.tipoHabitacion',
+            'serviciosAsignados.servicio',
+            'pagos' => fn ($query) => $query->orderBy('fecha_pago')->orderBy('id'),
+        ]);
+
         $noches = $reserva->totalNoches();
-        $asignaciones = $reserva->habitacionesAsignadas()->with('habitacion.tipoHabitacion')->get();
+        $asignaciones = $reserva->habitacionesAsignadas;
 
         $tarifa = $reserva->tarifaHabitaciones();
-        $gastosExtra = $reserva->serviciosAsignados()->with('servicio')->get();
+        $gastosExtra = $reserva->serviciosAsignados;
         $subtotalExtras = $reserva->subtotalServicios();
         $totalConsumos = $reserva->totalConsumos();
         $pagado = $reserva->totalPagado();
         $pendiente = $reserva->saldoPendiente();
-        $pagos = $reserva->pagos()
-            ->where('estado', '!=', Pago::ESTADO_ANULADO)
-            ->orderBy('fecha_pago')
-            ->orderBy('id')
-            ->get();
+        $pagos = $reserva->pagos->where('estado', '!=', Pago::ESTADO_ANULADO);
 
         return compact(
             'noches',

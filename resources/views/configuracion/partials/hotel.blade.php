@@ -25,7 +25,7 @@
     <flux:card>
         <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <flux:heading size="lg" class="!text-slate-800 !font-semibold">Datos del establecimiento</flux:heading>
+                <flux:heading size="lg" class="!text-slate-800 dark:!text-slate-100 !font-semibold">Datos del establecimiento</flux:heading>
                 <flux:subheading class="!text-slate-500 !font-medium">
                     Información general del hotel guardada en el sistema.
                 </flux:subheading>
@@ -125,7 +125,7 @@
     <flux:card class="w-full max-w-3xl">
         <form wire:submit="guardarHotel">
             <div class="mb-6">
-                <flux:heading size="lg" class="!text-slate-800 !font-semibold">Editar información del hotel</flux:heading>
+                <flux:heading size="lg" class="!text-slate-800 dark:!text-slate-100 !font-semibold">Editar información del hotel</flux:heading>
                 <flux:subheading class="!text-slate-500 !font-medium">
                     Los campos marcados con * son obligatorios.
                 </flux:subheading>

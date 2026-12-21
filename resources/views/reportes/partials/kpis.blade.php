@@ -1,6 +1,6 @@
 <div class="mb-6">
-    <flux:heading size="xl" class="!text-slate-900 !font-bold text-2xl">Reportes</flux:heading>
-    <flux:subheading class="!text-slate-600 !font-medium">
+    <flux:heading size="xl" class="!text-slate-900 dark:!text-white !font-bold text-2xl">Reportes</flux:heading>
+    <flux:subheading class="!text-slate-600 dark:!text-slate-300 !font-medium">
         Indicadores y resúmenes de la operación del hotel.
     </flux:subheading>
 </div>
