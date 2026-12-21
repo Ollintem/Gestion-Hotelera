@@ -127,12 +127,13 @@ test('the sidebar hides restricted sections from the recepcionista', function ()
         ->assertSee('Reservaciones')
         ->assertSee('Clientes')
         ->assertSee('Limpieza')
+        ->assertSee('Pagos')
         ->assertDontSee('Dashboard')
         ->assertDontSee('Empleados')
         ->assertDontSee('Roles')
         ->assertDontSee('Permisos')
         ->assertDontSee('Reportes')
-        ->assertDontSee('Pagos');
+        ->assertDontSee('Gastos');
 });
 
 test('the hotel tables exist with their required columns', function () {
@@ -1367,21 +1368,17 @@ test('guests who choose to create an account are sent to the registration page',
         ->and(session('reserva.pendiente.habitacion_id'))->toBe($habitacion->id);
 });
 
-test('the personal login page does not offer public registration', function () {
-    $html = $this->get(route('login'))
+test('the login page provides access for clients and staff with client registration', function () {
+    $this->get(route('login'))
         ->assertOk()
-        ->assertSee('Acceso al sistema')
-        ->assertSee('Ingresa tus credenciales de administrador')
+        ->assertSee('Tipo de cuenta')
+        ->assertSee('Cliente')
+        ->assertSee('Trabajador')
         ->assertSee('Iniciar sesión')
+        ->assertSee('Regístrate')
+        ->assertSee(route('register'))
         ->assertDontSee('Crea tu cuenta')
-        ->assertDontSee('Nombre completo')
-        ->getContent();
-
-    preg_match('/id="extra-personal".*?<\/div>/s', $html, $personalBlock);
-    preg_match('/id="extra-clientes".*?<\/div>/s', $html, $clientesBlock);
-
-    expect($personalBlock[0] ?? '')->not->toContain('Registrarse')
-        ->and($clientesBlock[0] ?? '')->toContain('Registrarse');
+        ->assertDontSee('Nombre completo');
 });
 
 test('the employees table shows the system role assigned to the user', function () {
